@@ -1,0 +1,6 @@
+description = "System log"
+run = "/usr/bin/log-daemon --ready-fd 4"
+ready = "fd:4"
+reload-signal = "HUP"
+provides = ["syslog"]
+needs = ["early"]

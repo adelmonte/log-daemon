@@ -1,0 +1,48 @@
+# log-daemon: what is kept, and for how long.
+# Every setting is optional; what's written here is the default.
+# `log-daemon check-config` reads this file and says what it means.
+# After a change: svctrl --system reload log-daemon
+
+# Where the logs go: kernel.log, logins.log and services/NAME.log.
+#directory = "/var/log"
+
+# For each of the sections below:
+#   max-size   start a new file when this one gets this big
+#              ("500K", "5M", "1G", or "unlimited")
+#   new-file   start a new file each "boot", "day", "week" or "month",
+#              or "never"
+#   keep       how many old files to keep (NAME.previous.log,
+#              NAME.previous-2.log, ...); 0 keeps none
+
+# Every program's own file, unless it has a section further down.
+[services]
+max-size = "5M"
+new-file = "never"
+keep = 1
+
+# The kernel's messages.
+[kernel]
+max-size = "unlimited"
+new-file = "boot"
+keep = 1
+
+# Logins, sudo and password changes.
+[logins]
+max-size = "unlimited"
+new-file = "never"
+
+# One program treated differently. The name is the file's name in
+# services/. `discard = true` throws its lines away instead.
+#[program.earlyoom]
+#max-size = "1M"
+#keep = 0
+#
+#[program.chatty-thing]
+#discard = true
+
+# Files that other programs write and never trim. When one passes
+# max-size it is copied to PATH.1 and emptied.
+#[[other]]
+#path = "/var/log/wtmp"
+#max-size = "1M"
+#keep = 1
