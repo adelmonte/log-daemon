@@ -12,7 +12,7 @@ backup=('etc/log-daemon.toml')
 # No remote yet, so the source is a local tarball made with
 #   git archive --prefix=log-daemon-$pkgver/ -o packaging/log-daemon-$pkgver.tar.gz v$pkgver
 source=("$pkgname-$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('95b3649ac46dd3716b51217beb4952bb4d3a99c4ed16b23537f72acc0951770f')
 options=('!lto')
 
 prepare() {
